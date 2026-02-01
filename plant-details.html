@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <div class="container my-5" id="plantInfo"></div>
+    
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+    
+      const params = new URLSearchParams(window.location.search);
+      const plant = params.get("plant");
+    
+      const data = {
+        snake: {
+          name: "Snake Plant",
+          water: "Once every 7–10 days",
+          light: "Low to bright indirect light",
+          soil: "Well-drained soil."
+        },
+        tulsi: {
+          name: "Tulsi Plant",
+          water: "Daily light watering",
+          light: "Direct sunlight",
+          soil: "Loamy soil."
+        }
+      };
+    
+      const p = data[plant];
+    
+      if (p) {
+        document.getElementById("plantInfo").innerHTML = `
+          <h2>${p.name}</h2>
+          <ul class="list-group">
+            <li class="list-group-item">Water: ${p.water}</li>
+            <li class="list-group-item">Light: ${p.light}</li>
+            <li class="list-group-item">Soil: ${p.soil}</li>
+          </ul>`;
+      } else {
+        document.getElementById("plantInfo").innerHTML =
+          "<p class='text-danger'>Plant not found</p>";
+      }
+    
+    });
+    </script>
+</body>
+</html>
+
